@@ -2,6 +2,9 @@
   "name": "leebokeum.com",
   "type": "module",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "private": true,
   "scripts": {
     "dev": "astro dev",

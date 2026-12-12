@@ -6,11 +6,13 @@
 
 ## 기술 스택
 
-- [Astro 5](https://astro.build/) — 정적 사이트 생성
+- [Astro 7](https://astro.build/) — 정적 사이트 생성
 - [Pagefind](https://pagefind.app/) — 빌드 후 생성되는 정적 검색 인덱스
 - GitHub Pages + GitHub Actions — 배포
 
 ## 개발
+
+Node 22.23.4 이상이 필요합니다(Astro 7 최소 요구 버전).
 
 ```bash
 npm install
@@ -45,7 +47,7 @@ master에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드 
 
 GitHub Pages는 Node 서버를 실행할 수 없는 정적 파일 호스팅이지만, **Node가 필요한 시점은 서빙할 때가 아니라 빌드할 때뿐**이라 문제가 없습니다:
 
-1. **빌드** — master 푸시 시 GitHub Actions의 ubuntu VM에서 Node 22로 `npm run build`를 실행합니다. Node가 실제로 돌아가는 곳은 여기, 빌드하는 몇 분간뿐입니다.
+1. **빌드** — master 푸시 시 GitHub Actions의 ubuntu VM에서 Node 22(22.23.4 이상)로 `npm run build`를 실행합니다. Node가 실제로 돌아가는 곳은 여기, 빌드하는 몇 분간뿐입니다.
 2. **정적 파일 생성** — 빌드가 끝나면 `dist/`에 순수 HTML/CSS/JS/이미지만 남습니다. 블로그 글, 카테고리/태그별 페이지 전부가 이 시점에 미리 HTML로 만들어집니다. `blog/[id].astro` 같은 동적 라우트도 빌드 때 글 개수만큼 펼쳐져 정적 파일이 됩니다.
 3. **서빙** — `dist/`를 Pages에 업로드하면, 이후 방문자 요청에는 GitHub의 정적 서버가 파일을 그대로 돌려줄 뿐입니다. 런타임에 실행되는 서버 코드는 0줄입니다.
 
